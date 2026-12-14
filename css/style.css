@@ -27,7 +27,7 @@
   --c-cultura: #b5562b;
 
   --serif: "Young Serif", Georgia, "Times New Roman", serif;
-  --sans: "Atkinson Hyperlegible", "Segoe UI", Roboto, Arial, sans-serif;
+  --sans: "Lexend", "Segoe UI", Roboto, Arial, sans-serif;
 
   --wrap: 70rem;
   --gap: clamp(1.25rem, 4vw, 2.5rem);
@@ -84,6 +84,8 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .utility a:hover { text-decoration: underline; }
 
 /* ---------- Navegação ---------- */
+/* O cabeçalho é um pouco mais largo que o conteúdo, para o menu caber com a letra grande */
+.utility, .nav { --wrap: 75rem; }
 .nav > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
 .brand { font-family: var(--serif); font-size: 1.6rem; text-decoration: none; display: inline-flex; align-items: center; gap: .6rem; white-space: nowrap; min-height: 2.75rem; }
 .brand-dots { display: inline-flex; }
@@ -386,12 +388,12 @@ a, button, summary, label, input, select { touch-action: manipulation; -webkit-t
 
 
 /* Tablets e celulares */
-/* Abaixo de 1100px o menu vira botão: evita links apertados em tablets deitados e notebooks pequenos */
-@media (max-width: 1100px) {
+/* Abaixo de 1280px o menu vira botão: evita links apertados em tablets deitados e notebooks pequenos */
+@media (max-width: 1279px) {
   .nav-links { display: none; }
   .menu-btn { display: inline-flex; }
 }
-@media (min-width: 1101px) { .menu-panel { display: none !important; } }
+@media (min-width: 1280px) { .menu-panel { display: none !important; } }
 
 @media (max-width: 960px) {
   .hero-body, .gen, .contact, .news, .students, .signup, .paths-list { grid-template-columns: 1fr; }
@@ -414,7 +416,16 @@ a, button, summary, label, input, select { touch-action: manipulation; -webkit-t
   .sixty { font-size: 8.5vw; padding-bottom: .5em; }
   .section-head p { font-size: 1.2rem; }
 }
-@media (max-width: 480px) { .nav-cta { display: none; } }
+@media (max-width: 640px) { .nav-cta { display: none; } }
+@media (max-width: 400px) { .brand-dots { display: none; } }
+
+/* Barra do topo em celulares: "Ouvir resumo" e telefone na mesma linha (letra 16px, toque 44px) */
+@media (max-width: 480px) {
+  .utility-tools { gap: .5rem; }
+  .utility-tools .tool { padding: 0 .5rem; white-space: nowrap; }
+  .utility .tel { font-size: 1rem; white-space: nowrap; }
+}
+@media (max-width: 345px) { .utility-tools .tool svg { display: none; } }
 
 /* Celulares muito estreitos e tela externa de dobráveis (280–360px) */
 @media (max-width: 360px) {

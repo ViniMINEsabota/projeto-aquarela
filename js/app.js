@@ -252,7 +252,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !menuPanel.hidden) { menu(false); menuBtn.focus(); }
   });
-  window.matchMedia('(min-width: 1101px)').addEventListener('change', function (mq) { if (mq.matches) menu(false); });
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', function (mq) { if (mq.matches) menu(false); });
 
   /* ---------- Ouvir resumo ---------- */
   var btnO = document.getElementById('btn-ouvir');
